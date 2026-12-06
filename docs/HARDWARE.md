@@ -62,6 +62,17 @@ The CUDA engine is the `...-linux-x86_64-cuda-cuda12` build — everything runni
 | `omarchy-intel` | i3-8100B (2018 Mac mini) | 7.6 GiB | UHD 630 | no NVIDIA; tests only |
 | Galaxy S20 FE | — | — | — | not a compute target |
 
+## Measured with this repo (2026-12-05)
+
+Both Linux boxes were cloned, given `uv` + Python 3.12, and run against this repo:
+
+| machine | tests | smoke | RoomAEnv step rate |
+| --- | --- | --- | --- |
+| `cmi-ai` | 13/13 OK | `SMOKE_OK` | **15,238 steps/s** single core |
+| `cmi-node-01` | 13/13 OK | `SMOKE_OK` | **15,121 steps/s** single core |
+
+Environment used: `uv venv --python 3.12` + `uv pip install mujoco gymnasium numpy` (~15 s). A full `uv sync` also pulls CPU PyTorch for Stable-Baselines3 and did not complete inside ten minutes on `cmi-ai`.
+
 ## What is missing everywhere
 
 - No PyTorch, JAX, CUDA toolkit, conda or uv on either Linux box.

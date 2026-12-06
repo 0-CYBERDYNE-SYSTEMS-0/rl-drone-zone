@@ -21,7 +21,11 @@ uv run python -m simfarm.evaluate                  # random / scripted / PPO on 
 uv run python -m simfarm.train                     # CPU PPO, 8192 steps
 ```
 
+Measured on this box on 2026-12-05: 13/13 tests, `SMOKE_OK`, **15,238 env steps/s** single core.
+
 Notes for this box:
+
+- `uv sync` installs CPU PyTorch for Stable-Baselines3 and did not finish inside ten minutes here. If you only need the simulator, skip it: `uv venv --python 3.12 && uv pip install mujoco gymnasium numpy` takes about 15 seconds and the tests plus smoke test pass.
 
 - 8 threads total. MuJoCo stepping is single-threaded, so one training run uses one core; parallel sweeps need `nproc`-1 workers at most.
 - Put datasets, checkpoints and `uv` caches on the big NVMe (805 GB free on `/`), not in `/mnt/cmi-models`, which belongs to another user.

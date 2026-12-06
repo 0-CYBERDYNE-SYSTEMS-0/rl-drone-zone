@@ -12,6 +12,8 @@ uv run python -m unittest discover -s tests -v
 uv run python scripts/smoke_env.py
 ```
 
+Measured here on 2026-12-05: 13/13 tests, `SMOKE_OK`, **15,121 env steps/s** single core. `uv` + mujoco/gymnasium installed in ~35 s with the existing workload running.
+
 Constraints to respect:
 
 - **Do not start GPU training here while `strata` is running.** It already owns ~14.6 GB of the 16 GB total. Check first: `nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv`.

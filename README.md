@@ -42,7 +42,10 @@ Details and provenance: [`docs/HARDWARE.md`](docs/HARDWARE.md).
 
 ## Status
 
-Prototype verified on this repo: 13 unit tests green, `SMOKE_OK same_seed=True moved=True obs_len=10` on CPython 3.12.14.
+Prototype verified on this repo: 13 unit tests green, `SMOKE_OK same_seed=True moved=True obs_len=10` on CPython 3.12.14, and the same on both Linux boxes via a clone (2026-12-05):
+
+- `cmi-ai` — 15,238 env steps/s single core
+- `cmi-node-01` — 15,121 env steps/s single core
 
 The drone gate has not started. Nothing here trains perception models yet; `docs/TRAINING.md` records what each class of model (detector, DINOv2/v3, learned SLAM, vision policy) actually needs and which machine can supply it.
 
