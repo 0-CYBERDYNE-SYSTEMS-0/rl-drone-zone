@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "units": "meters",
+  "up": "z",
+  "source": "procedural",
+  "files": {
+    "world": "world.xml"
+  },
+  "start": [0.5, 0.5, 0.2],
+  "goal": [5.0, 3.0, 0.2],
+  "doorway_width_m": 0.9,
+  "obstacle": {
+    "shape": "box",
+    "size_m": [0.4, 0.4, 0.4],
+    "center_xyz_m": [2.75, 1.75, 0.2],
+    "aabb_m": {
+      "min_xyz_m": [2.55, 1.55, 0.0],
+      "max_xyz_m": [2.95, 1.95, 0.4]
+    }
+  }
+}

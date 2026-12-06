@@ -1,0 +1,43 @@
+"""Public gate-1 simulator contract."""
+
+from .contract import (
+    ACTION_LENGTH,
+    ACTION_MAX_MPS,
+    ACTION_MIN_MPS,
+    COLLISION_DISTANCE_M,
+    COLLISION_PENALTY,
+    GOAL_DX_INDEX,
+    GOAL_DY_INDEX,
+    MAX_STEPS,
+    OBSERVATION_LENGTH,
+    RANGEFINDER_COUNT,
+    STEP_PENALTY,
+    SUCCESS_BONUS,
+    SUCCESS_DISTANCE_M,
+    clip_action,
+    done,
+    is_collision,
+    is_success,
+    reward,
+)
+
+__all__ = (
+    "ACTION_LENGTH",
+    "ACTION_MAX_MPS",
+    "ACTION_MIN_MPS",
+    "COLLISION_DISTANCE_M",
+    "COLLISION_PENALTY",
+    "GOAL_DX_INDEX",
+    "GOAL_DY_INDEX",
+    "MAX_STEPS",
+    "OBSERVATION_LENGTH",
+    "RANGEFINDER_COUNT",
+    "STEP_PENALTY",
+    "SUCCESS_BONUS",
+    "SUCCESS_DISTANCE_M",
+    "clip_action",
+    "done",
+    "is_collision",
+    "is_success",
+    "reward",
+)

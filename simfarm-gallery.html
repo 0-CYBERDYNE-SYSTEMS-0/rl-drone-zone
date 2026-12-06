@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sim Farm — mission gallery</title>
+<style>
+  :root {
+    --bg: #12140f;
+    --bg2: #1b1e16;
+    --paper: #efe6d4;
+    --ink: #1a1c14;
+    --muted: #8d917f;
+    --line: #3a3f30;
+    --amber: #e8a04a;
+    --stamp: #d4532b;
+    --ok: #b7d37a;
+    --bad: #e07a62;
+    --fog: #c9c2b0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 10% -10%, #2a2618 0%, transparent 55%),
+      var(--bg);
+    color: var(--paper);
+    font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 80px; }
+  header.top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 22px;
+    margin-bottom: 28px;
+  }
+  .kicker {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin: 0 0 8px;
+  }
+  h1 { font-size: clamp(40px, 6vw, 72px); line-height: 0.92; margin: 0; font-weight: 500; }
+  h1 span { display: block; color: var(--fog); font-size: 0.42em; letter-spacing: 0.02em; margin-top: 10px; }
+  .status {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    text-align: right;
+    color: var(--fog);
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    min-width: 240px;
+    background: #171910;
+  }
+  .status b { color: var(--amber); font-weight: 600; }
+  nav.jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 28px;
+  }
+  nav.jump a {
+    color: var(--paper);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 6px 10px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+  }
+  nav.jump a:hover { border-color: var(--amber); color: var(--amber); }
+  section { margin: 34px 0 46px; }
+  h2 {
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-weight: 600;
+    color: var(--amber);
+    margin: 0 0 14px;
+  }
+  .lede { font-size: 22px; max-width: 46rem; margin: 0 0 18px; }
+  .grid { display: grid; gap: 14px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: 1.2fr 0.8fr; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  article.card, article.break, article.frame {
+    background: var(--bg2);
+    border: 1px solid var(--line);
+    padding: 16px 16px 18px;
+  }
+  article.frame { background: var(--paper); color: var(--ink); min-height: 220px; }
+  article.frame .num {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: #6d5a3a;
+  }
+  article.frame h3 { margin: 10px 0 8px; font-size: 28px; font-weight: 500; line-height: 1; }
+  article.frame p { margin: 0; font-size: 16px; }
+  article.break { border-color: #6a3224; background: #221612; }
+  .stamp {
+    display: inline-block;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--stamp);
+    border: 1px solid var(--stamp);
+    padding: 2px 6px;
+    margin-bottom: 8px;
+  }
+  article.break h3 { margin: 0 0 8px; font-size: 22px; font-weight: 500; }
+  article.break p { margin: 0; color: var(--fog); }
+  .ok { color: var(--ok); }
+  .bad { color: var(--bad); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; }
+  .expect { display: grid; grid-template-columns: 92px 1fr; gap: 8px 16px; }
+  .expect .when {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    color: var(--amber);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    padding-top: 3px;
+  }
+  footer.note {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+    color: var(--muted);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+  }
+  @media (max-width: 900px) {
+    header.top, .g3, .g2, .g4 { grid-template-columns: 1fr; }
+    .status { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="kicker">rl-drone-zone · mission gallery · 30 Sep 2026</p>
+      <h1>Sim Farm<span>Real places become training worlds. Many agents learn inside them. One Terminal command runs the loop.</span></h1>
+    </div>
+    <div class="status">
+      BUILD <b>PAUSED</b><br>
+      waiting for your next instruction<br><br>
+      machine · MacBook Air<br>
+      workers · 3 Luna panes + 1 Droid<br>
+      state · idle, not finished
+    </div>
+  </header>
+
+  <nav class="jump">
+    <a href="#breakers">Deal breakers first</a>
+    <a href="#building">What we are building</a>
+    <a href="#have">What already runs</a>
+    <a href="#expect">What to expect</a>
+    <a href="#gates">Gates in order</a>
+  </nav>
+
+  <section id="breakers">
+    <h2>Address these before the long build</h2>
+    <p class="lede">Five decisions change the program. If they stay open, the workers will build another phase and stop at the wrong thing again.</p>
+    <div class="grid g2">
+      <article class="break">
+        <div class="stamp">01 · DEAL BREAKER</div>
+        <h3>What body is learning?</h3>
+        <p>The code is a 0.2 m box on X/Y sliders. That can prove a navigation loop. It cannot prove a drone, a walker, or a hand. The repo name says drone. The research handoff left this open on purpose. Lock one: planar navigator for the whole first program, or a drone from this point forward. Those are different physics.</p>
+      </article>
+      <article class="break">
+        <div class="stamp">02 · DEAL BREAKER</div>
+        <h3>There is no mission contract.</h3>
+        <p>Nothing written says what “complete” means, what success rate passes a gate, who owns which files, or which pass command I must rerun before the next brief. Without that sheet, a finished command looks like a finished night. The contract is the first file of the long build.</p>
+      </article>
+      <article class="break">
+        <div class="stamp">03 · DEAL BREAKER</div>
+        <h3>This reward cannot teach the goal.</h3>
+        <p>Waiting out 400 steps scores −4.0. Crashing scores about −1.3. Reaching the goal would score near +1. The 8,192-step policy scored −4.0 and 0 successes. More training on this reward practices waiting. The reward and the route get fixed before any longer run.</p>
+      </article>
+      <article class="break">
+        <div class="stamp">04 · DEAL BREAKER</div>
+        <h3>What does the agent see?</h3>
+        <p>The destination you described is a small depth image plus object categories. The env sees 8 forward ranges and the goal offset. Both can be right at different gates. Locking depth-and-semantics now changes the learner. Leaving ranges in place means the first solved policy is not yet the sensing system.</p>
+      </article>
+      <article class="break">
+        <div class="stamp">05 · DEAL BREAKER</div>
+        <h3>The doorway is scenery.</h3>
+        <p>The goal sits inside the room at (5.0, 3.0). The joint limit stops the body before y = 4, so the 0.9 m door is never used. Either move the task through the door, or write down that gate one is “around one obstacle,” and the door is not part of the grade.</p>
+      </article>
+      <article class="break">
+        <div class="stamp">06 · BEFORE PHOTOS</div>
+        <h3>Photos are not a collider.</h3>
+        <p>A phone or drone picture set does not become a walkable room by itself. Sparse points miss walls. The sim needs a measured layout, a mesh export, or a dense reconstruction that then gets separate collision boxes. Choose the first real scene’s source before that gate starts. The Mac mini M2 is for that heavy bake, not for this room.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="building">
+    <h2>What we are building</h2>
+    <p class="lede">A repeatable pipeline on this Mac. Capture becomes geometry. Geometry becomes sensors and physics. Physics becomes a learned behavior you can rerun from Terminal.</p>
+    <div class="grid g4">
+      <article class="frame">
+        <div class="num">01 / WORLD</div>
+        <h3>Place</h3>
+        <p>A room in meters. First a box room with walls, one obstacle, a start, and a goal. Later, one real place brought in as the same kind of file.</p>
+      </article>
+      <article class="frame">
+        <div class="num">02 / BODY</div>
+        <h3>Agent</h3>
+        <p>Something that moves under a speed limit, touches the room, and can fail. Today that body is the sliding box. The contract will name the body that counts.</p>
+      </article>
+      <article class="frame">
+        <div class="num">03 / SENSE</div>
+        <h3>Eyes</h3>
+        <p>A small observation each step. Today: eight ranges and where the goal is. The full aim adds depth and object class once the task is solvable.</p>
+      </article>
+      <article class="frame">
+        <div class="num">04 / LEARN</div>
+        <h3>Policy</h3>
+        <p>A training run that beats a random mover and a simple script, then reaches the goal on held-out starts. One command prints the score.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="have">
+    <h2>What already runs on the Air</h2>
+    <p class="lede">A thin loop exists. The policy does not succeed. These numbers were rerun in this session.</p>
+    <table>
+      <thead>
+        <tr><th>Piece</th><th>State</th><th>Evidence</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Room <span class="mono">simfarm/worlds/room_a</span></td>
+          <td class="ok">loads</td>
+          <td>6 m by 4 m, Z up, doorway 0.9 m, obstacle on the straight line, eight rangefinders from −60° to +60°.</td>
+        </tr>
+        <tr>
+          <td>Gymnasium env</td>
+          <td class="ok">steps</td>
+          <td class="mono">SMOKE_OK same_seed=True moved=True obs_len=10</td>
+        </tr>
+        <tr>
+          <td>Tests</td>
+          <td class="ok">13 OK</td>
+          <td>Contract math and the static room, including “miss is not a collision.”</td>
+        </tr>
+        <tr>
+          <td>CPU PPO, 8,192 steps, seed 0</td>
+          <td class="bad">0 successes</td>
+          <td class="mono">random −2.544 · scripted −1.300 · ppo −4.000</td>
+        </tr>
+        <tr>
+          <td>Mission contract, real scene, farm, drone</td>
+          <td class="bad">absent</td>
+          <td>No pass rate, no photo pipeline, no multi-env farm, no flight dynamics.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="expect">
+    <h2>What to expect</h2>
+    <div class="expect">
+      <div class="when">NEXT INST</div>
+      <div>You answer the deal breakers, or you tell me the assumptions to lock. I write the mission contract. The three Luna panes and the Droid stay on this tab until its last pass command succeeds.</div>
+      <div class="when">GATE A</div>
+      <div>The box room becomes solvable. Reward prefers the goal over crashing and over waiting. A short retraining run prints a success count above the bar in the contract. The Droid runs that command. I run it too.</div>
+      <div class="when">GATE B</div>
+      <div>One Terminal command trains and evaluates that room without hand-assembly. Same score comes back twice from a seed.</div>
+      <div class="when">GATE C</div>
+      <div>One real place enters through the same env interface. Source is whatever you locked: measurements, a mesh, or photos plus a real surface. The Mac mini is used here only if the bake is heavy.</div>
+      <div class="when">GATE D</div>
+      <div>Many copies of the world step together. We measure steps per second and memory on the Air. A larger sweep moves to the M2 only after that measurement says the Air is the wrong machine.</div>
+      <div class="when">WHILE YOU SLEEP</div>
+      <div>A finished worker gets the next brief in the same session. I read the pane, rerun the pass command, and assign again. A green story without that command does not advance the gate.</div>
+    </div>
+  </section>
+
+  <section id="gates">
+    <h2>Who does what</h2>
+    <div class="grid g3">
+      <article class="card">
+        <h3>S1 · world and env</h3>
+        <p>Room files, bodies, sensors, reward wiring. Does not train and does not grade itself.</p>
+      </article>
+      <article class="card">
+        <h3>S2 · learn and score</h3>
+        <p>Baselines, the short CPU run, the evaluation printout. Stays inside the step cap in the contract.</p>
+      </article>
+      <article class="card">
+        <h3>S3 · tests that can fail</h3>
+        <p>Locks each gate’s facts. A soft test that cannot go red is sent back.</p>
+      </article>
+    </div>
+    <p class="lede" style="margin-top:18px">The Droid validator runs the checks and does not patch the code. I integrate, then brief the next gate. This gallery is the picture. The build stays paused until your next instruction.</p>
+  </section>
+
+  <footer class="note">
+    simfarm-gallery.html · numbers from the Air session that produced SMOKE_OK, 13 tests, and the 8,192-step evaluation · no packages were installed to make this page
+  </footer>
+</div>
+</body>
+</html>

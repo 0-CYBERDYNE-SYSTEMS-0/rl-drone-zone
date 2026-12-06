@@ -1,0 +1,58 @@
+<mujoco model="room_a">
+  <compiler angle="degree" coordinate="local"/>
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+  <visual>
+    <global offwidth="640" offheight="480"/>
+  </visual>
+
+  <worldbody>
+    <light name="key" pos="3 2 5" dir="0 0 -1" diffuse="0.8 0.8 0.8"/>
+
+    <!-- Interior spans x=[0,6], y=[0,4], with z up. -->
+    <geom name="floor" type="box" pos="3 2 -0.05" size="3 2 0.05" rgba="0.35 0.38 0.42 1"/>
+    <geom name="wall_x_min" type="box" pos="-0.05 2 1.2" size="0.05 2.1 1.2" rgba="0.7 0.72 0.75 1"/>
+    <geom name="wall_x_max" type="box" pos="6.05 2 1.2" size="0.05 2.1 1.2" rgba="0.7 0.72 0.75 1"/>
+    <geom name="wall_y_min" type="box" pos="3 -0.05 1.2" size="3.1 0.05 1.2" rgba="0.7 0.72 0.75 1"/>
+    <!-- The +Y wall has a centered 0.9 m opening from x=2.55 to x=3.45. -->
+    <geom name="wall_y_max_left" type="box" pos="1.275 4.05 1.2" size="1.275 0.05 1.2" rgba="0.7 0.72 0.75 1"/>
+    <geom name="wall_y_max_right" type="box" pos="4.725 4.05 1.2" size="1.275 0.05 1.2" rgba="0.7 0.72 0.75 1"/>
+
+    <!-- One 0.4 m cube centered on the straight segment between start and goal. -->
+    <geom name="obstacle" type="box" pos="2.75 1.75 0.2" size="0.2 0.2 0.2" rgba="0.85 0.28 0.18 1"/>
+
+    <site name="start" pos="0.5 0.5 0.2" type="sphere" size="0.04" rgba="0.1 0.8 0.2 0.8"/>
+    <site name="goal" pos="5 3 0.2" type="sphere" size="0.04" rgba="0.2 0.4 1 0.8"/>
+
+    <body name="agent" pos="0.5 0.5 0.2">
+      <joint name="agent_x" type="slide" axis="1 0 0" limited="true" range="-0.4 5.4" damping="1"/>
+      <joint name="agent_y" type="slide" axis="0 1 0" limited="true" range="-0.4 3.4" damping="1"/>
+      <geom name="agent_geom" type="box" size="0.1 0.1 0.1" mass="0.2" rgba="0.18 0.48 0.88 1"/>
+
+      <!-- Rangefinder rays use each site's local -Z axis; these point across a -60°..+60° fan about +X. -->
+      <site name="rf_site0" pos="0 0 0.11" quat="0.70710678 -0.61237244 -0.35355339 0" size="0.006"/>
+      <site name="rf_site1" pos="0 0 0.11" quat="0.70710678 -0.48095476 -0.51834595 0" size="0.006"/>
+      <site name="rf_site2" pos="0 0 0.11" quat="0.70710678 -0.30680213 -0.63708120 0" size="0.006"/>
+      <site name="rf_site3" pos="0 0 0.11" quat="0.70710678 -0.10538880 -0.69920898 0" size="0.006"/>
+      <site name="rf_site4" pos="0 0 0.11" quat="0.70710678 0.10538880 -0.69920898 0" size="0.006"/>
+      <site name="rf_site5" pos="0 0 0.11" quat="0.70710678 0.30680213 -0.63708120 0" size="0.006"/>
+      <site name="rf_site6" pos="0 0 0.11" quat="0.70710678 0.48095476 -0.51834595 0" size="0.006"/>
+      <site name="rf_site7" pos="0 0 0.11" quat="0.70710678 0.61237244 -0.35355339 0" size="0.006"/>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <velocity name="agent_x_velocity" joint="agent_x" kv="20" ctrllimited="true" ctrlrange="-0.8 0.8"/>
+    <velocity name="agent_y_velocity" joint="agent_y" kv="20" ctrllimited="true" ctrlrange="-0.8 0.8"/>
+  </actuator>
+
+  <sensor>
+    <rangefinder name="rf0" site="rf_site0" cutoff="5"/>
+    <rangefinder name="rf1" site="rf_site1" cutoff="5"/>
+    <rangefinder name="rf2" site="rf_site2" cutoff="5"/>
+    <rangefinder name="rf3" site="rf_site3" cutoff="5"/>
+    <rangefinder name="rf4" site="rf_site4" cutoff="5"/>
+    <rangefinder name="rf5" site="rf_site5" cutoff="5"/>
+    <rangefinder name="rf6" site="rf_site6" cutoff="5"/>
+    <rangefinder name="rf7" site="rf_site7" cutoff="5"/>
+  </sensor>
+</mujoco>

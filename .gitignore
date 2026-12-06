@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+simfarm/.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# OS
+.DS_Store
+
+# Local noise
+*.log
+.env
+.env.*
